@@ -1,0 +1,4 @@
+/target/
+/certs/
+/health.json
+.env
