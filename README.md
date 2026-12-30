@@ -1,12 +1,22 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="Rust notes API on vDB MariaDB: axum and sqlx with verified TLS, per-query timeouts, embedded migrations and clean shutdown"></p>
 
-# vdb-mariadb-rust-example
+# Rust notes API on vDB MariaDB
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-rust-example/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-rust-example/actions/workflows/ci.yml)
+**English** · [Tiếng Việt](README.vi.md)
 
-A notes API in Rust on [vDB MariaDB](https://hitechcloud.vn/en/vdb-mariadb/) with
-[axum](https://github.com/tokio-rs/axum) and [sqlx](https://github.com/launchbadge/sqlx) (MySQL driver,
-rustls):
+A small HTTP service for Rust developers who connect to HiTechCloud vDB MariaDB with [axum](https://github.com/tokio-rs/axum) and [sqlx](https://github.com/launchbadge/sqlx) (MySQL driver, rustls). It has the same API as the Go example, so you can compare the two. It shows how to require a verified server identity, limit query time and close the pool cleanly. Needs a stable Rust toolchain, and Docker for the local database.
+
+> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the MariaDB Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/vdb-mariadb-rust-example-en.pptx), [PDF](docs/presentation/vdb-mariadb-rust-example-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the example shows: Verified TLS; Query timeout; Embedded migrations; Graceful shutdown; Vietnamese search; Quiet errors"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Load settings → Connect and migrate → Handle request → Query with a limit → Stop"></p>
+
+## Database details
 
 * **TLS with verification**: `MySqlSslMode::VerifyIdentity` + `ssl_ca`, so only the vDB CA is
   trusted and the host name must match.
@@ -16,13 +26,6 @@ rustls):
 * **Graceful shutdown** on SIGINT/SIGTERM, then `pool.close()`.
 * `GET /health` with version, TLS protocol and pool size; Vietnamese full-text search; JSON errors
   that never include driver details.
-
-> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the MariaDB
-> Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
-
-CI runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and unit tests, then the
-integration test and a start/probe/SIGTERM check of the release binary against **TLS-only MariaDB
-10.11, 11.4 and 11.8** (the LTS versions vDB MariaDB offers).
 
 ## Quick start
 
@@ -75,6 +78,18 @@ these rules down.
 * [vdb-mariadb-go-example](https://github.com/hitechcloudvn/vdb-mariadb-go-example): the same API in Go
 * Official MariaDB AI tooling (MCP and agent plugins): [mariadb/ai-plugins](https://github.com/mariadb/ai-plugins)
 
+## CI
+
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-rust-example/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-rust-example/actions/workflows/ci.yml)
+
+CI runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and unit tests, then the
+integration test and a start/probe/SIGTERM check of the release binary against **TLS-only MariaDB
+10.11, 11.4 and 11.8** (the LTS versions vDB MariaDB offers).
+
 ## License
 
 [Apache-2.0](LICENSE) © 2026 HiTechCloud
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
